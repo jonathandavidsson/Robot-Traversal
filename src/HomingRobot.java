@@ -7,6 +7,7 @@ public class HomingRobot {
     private Maze maze;
     private Position temp;
     private ArrayList<Position> visited;
+    private Position nextpos;
 
     public HomingRobot(){
         this.pos = pos;
@@ -16,15 +17,25 @@ public class HomingRobot {
 
     public void move(){
         ArrayList<Position> movable = new ArrayList<>();
+        movable = getMovableNeighboursForward();
         if(movable.isEmpty()){
             visited.add(pos);
             stepBack(pos);
         }else{
-
+            int closest = 100;
+            for(int i = 0; i < movable.size(); i++){
+                if(maze.distanceToClosestGoal(movable.get(i)) < closest){
+                    if(!visited.contains(movable.get(i))){
+                        closest = maze.distanceToClosestGoal(movable.get(i));
+                        visited.add(movable.get(i));
+                        nextpos = movable.get(i);
+                    }
+                }
+            }
         }
-
-
-
+        if(nextpos == pos){
+            stepBack(pos);
+        }
     }
     private ArrayList<Position> getNeighbours() {
         ArrayList<Position> neighbours = new ArrayList<>();
