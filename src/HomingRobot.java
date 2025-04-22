@@ -5,6 +5,7 @@ public class HomingRobot {
     private Position pos;
     private Position prevpos;
     private Maze maze;
+    private Position temp;
     private ArrayList<Position> visited;
 
     public HomingRobot(){
@@ -14,6 +15,15 @@ public class HomingRobot {
     }
 
     public void move(){
+        ArrayList<Position> movable = new ArrayList<>();
+        if(movable.isEmpty()){
+            visited.add(pos);
+            stepBack(pos);
+        }else{
+
+        }
+
+
 
     }
     private ArrayList<Position> getNeighbours() {
@@ -28,7 +38,7 @@ public class HomingRobot {
         ArrayList<Position> movable = new ArrayList<>();
         List<Position> neighbours = getNeighbours();
         for(Position p:neighbours) {
-            if(maze.isMovable(p)&&!p.equals(previousPosition))
+            if(maze.isMovable(p)&&!p.equals(prevpos))
                 movable.add(p);
         }
         return movable;
@@ -36,10 +46,15 @@ public class HomingRobot {
 
 
     public boolean hasReachedGoal(Position pos){
-
+        return maze.isGoal(pos);
     }
     public Position getPosition(){
         return this.pos;
+    }
+    public void stepBack(Position pos){
+        temp = pos;
+        this.pos = prevpos;
+        prevpos = temp;
     }
 
 
