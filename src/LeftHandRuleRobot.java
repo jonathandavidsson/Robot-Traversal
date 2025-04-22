@@ -1,4 +1,51 @@
-package PACKAGE_NAME;
+import com.sun.source.util.DocSourcePositions;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LeftHandRuleRobot {
+    private Position pos;
+    private Maze maze;
+    private Position prevpos;
+    private Direction direction;
+
+    public LeftHandRuleRobot(Maze m){
+        this.pos = pos;
+        this.maze = maze;
+        this.prevpos = pos;
+    }
+    private enum Direction{
+        north,south,west,east;
+    }
+
+    public void move(){
+        
+    }
+    private void setPosition(Position pos){
+    }
+
+    private Position getLeft(Position pos){
+    }
+    private Position posForward(Position pos){
+        return switch(direction){
+            case north -> pos.getPosToNorth();
+            case south -> pos.getPosToSouth();
+            case west -> pos.getPosToWest();
+            case east -> pos.getPosToEast();
+        };
+    }
+    private void rotateRight(Position pos){
+          switch(direction){
+              case north -> direction = Direction.east;
+              case south -> direction = Direction.west;
+              case east -> direction = Direction.south;
+              case west -> direction = Direction.north;
+          }
+    }
+    public boolean hasReachedGoal(Position pos){
+        return maze.isGoal(pos);
+    }
+    public Position getPosition(){
+        return this.pos;
+    }
 }
