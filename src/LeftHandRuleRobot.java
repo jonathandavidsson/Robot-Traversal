@@ -13,7 +13,7 @@ public class LeftHandRuleRobot {
         this.pos = pos;
         this.maze = maze;
         this.prevpos = pos;
-        this.direction = startDirection();
+        this.direction = Direction.south;
     }
     private enum Direction{
         north,south,west,east;
@@ -22,19 +22,19 @@ public class LeftHandRuleRobot {
     public void move(){
         rotateLeft();
         if(maze.isMovable(posForward(pos))){
-          //Go forward
+            goForward(pos);
             return;
         }
 
         rotateRight();
         if(maze.isMovable(posForward(pos))){
-            //Go forward
+            goForward(pos);
             return;
         }
 
         rotateRight();
         if(maze.isMovable(posForward(pos))){
-            //Go forward
+            goForward(pos);
             return;
         }
     }
@@ -42,11 +42,9 @@ public class LeftHandRuleRobot {
         prevpos = pos;
         this.pos = posForward(pos);
     }
-    
-    private Direction startDirection(Position pos){
-    }
 
-    private Position rotateLeft(Position pos){
+
+    private void rotateLeft(){
         switch(direction){
             case north -> direction = Direction.west;
             case south -> direction = Direction.east;
@@ -62,7 +60,7 @@ public class LeftHandRuleRobot {
             case east -> pos.getPosToEast();
         };
     }
-    private void rotateRight(Position pos){
+    private void rotateRight(){
           switch(direction){
               case north -> direction = Direction.east;
               case south -> direction = Direction.west;
