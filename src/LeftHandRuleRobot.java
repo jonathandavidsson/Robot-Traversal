@@ -24,7 +24,13 @@ public class LeftHandRuleRobot {
     private void setPosition(Position pos){
     }
 
-    private Position getLeft(Position pos){
+    private Position rotateLeft(Position pos){
+        switch(direction){
+            case north -> direction = Direction.west;
+            case south -> direction = Direction.east;
+            case east -> direction = Direction.north;
+            case west -> direction = Direction.south;
+        }
     }
     private Position posForward(Position pos){
         return switch(direction){
