@@ -13,15 +13,35 @@ public class LeftHandRuleRobot {
         this.pos = pos;
         this.maze = maze;
         this.prevpos = pos;
+        this.direction = startDirection();
     }
     private enum Direction{
         north,south,west,east;
     }
 
     public void move(){
-        
+        rotateLeft();
+        if(maze.isMovable(posForward(pos))){
+          //Go forward
+            return;
+        }
+
+        rotateRight();
+        if(maze.isMovable(posForward(pos))){
+            //Go forward
+            return;
+        }
+
+        rotateRight();
+        if(maze.isMovable(posForward(pos))){
+            //Go forward
+            return;
+        }
     }
     private void setPosition(Position pos){
+    }
+    
+    private Direction startDirection(Position pos){
     }
 
     private Position rotateLeft(Position pos){
