@@ -38,7 +38,9 @@ public class LeftHandRuleRobot {
             return;
         }
     }
-    private void setPosition(Position pos){
+    private void goForward(Position pos){
+        prevpos = pos;
+        this.pos = posForward(pos);
     }
     
     private Direction startDirection(Position pos){
