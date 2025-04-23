@@ -18,7 +18,7 @@ public class MainHoming {
             HomingRobot homingRobot = new HomingRobot(maze);
 
             //Loop while robot has not found the goal symbol
-            while (!homingRobot.hasReachedGoal(homingRobot.getPosition())) {
+            while (!homingRobot.hasReachedGoal()) {
                 homingRobot.move();
                 System.out.println(homingRobot.getPosition());
                 stepCount++;

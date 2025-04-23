@@ -6,7 +6,7 @@ import java.util.List;
  * @author johane
  * @version 2024-04-11
  */
-public class RandomRobot  {
+public class RandomRobot implements Robot {
 	private Position pos;
 	private Maze maze;
 	private Position previousPosition;

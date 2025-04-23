@@ -3,7 +3,7 @@ import com.sun.source.util.DocSourcePositions;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LeftHandRuleRobot {
+public class LeftHandRuleRobot implements Robot {
     private Position pos;
     private Maze maze;
     private Position prevpos;
@@ -68,7 +68,7 @@ public class LeftHandRuleRobot {
               case west -> direction = Direction.north;
           }
     }
-    public boolean hasReachedGoal(Position pos){
+    public boolean hasReachedGoal(){
         return maze.isGoal(pos);
     }
     public Position getPosition(){

@@ -18,7 +18,7 @@ public class MainLeft {
             LeftHandRuleRobot leftRobot = new LeftHandRuleRobot(maze);
 
             //Loop while robot has not found the goal symbol
-            while (!leftRobot.hasReachedGoal(leftRobot.getPosition())) {
+            while (!leftRobot.hasReachedGoal()) {
                 leftRobot.move();
                 System.out.println(leftRobot.getPosition());
                 stepCount++;

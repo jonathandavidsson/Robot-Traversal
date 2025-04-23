@@ -1,0 +1,40 @@
+import java.io.IOException;
+import java.util.Scanner;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class HomingRobotTest {
+    Maze maze;
+    void setup()throws IOException {
+        String mazedata = "*S**********\n* *\n* ******** *\n*    *   * *\n*** **** * *\n*      *G  *\n************";
+        Scanner s = new Scanner(mazedata);
+        Maze maze = new Maze(s);
+    }
+
+    @org.junit.jupiter.api.Test
+    void move() {
+        Position pos = new Position(maze.getStart().getX(), maze.getStart().getY());
+        Position prevpos;
+        prevpos = pos;
+        HomingRobot robot = new HomingRobot(maze);
+        robot.move();
+        pos = robot.getPosition();
+       assertNotEquals(prevpos, pos, "Robotens position borde ha ändrats.");
+    }
+
+    @org.junit.jupiter.api.Test
+    void hasReachedGoal() {
+        HomingRobot robot = new HomingRobot(maze);
+        while(!robot.hasReachedGoal()){
+            robot.move();
+        }
+        assertTrue(robot.hasReachedGoal(), "Roboten borde ha kommit i mål.");
+    }
+
+    @org.junit.jupiter.api.Test
+    void getPosition() {
+        HomingRobot robot = new HomingRobot(maze);
+        Position pos = robot.getPosition();
+        assertNotNull(pos, "Funktionen borde ha returnerat en position.");
+    }
+}

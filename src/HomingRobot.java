@@ -1,3 +1,4 @@
+import java.awt.Robot;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
@@ -50,7 +51,7 @@ public class HomingRobot {
            prevpos = pos;
            pos = backtrack;
        }else{
-           System.out.println("Stack is empty");
+           System.out.println("Error: Stack is empty");
        }
 
     }
@@ -73,14 +74,14 @@ public class HomingRobot {
     }
 
 
-    public boolean hasReachedGoal(Position pos){
+    public boolean hasReachedGoal(){
         return maze.isGoal(pos);
     }
     public Position getPosition(){
         return this.pos;
     }
 
-    public void stepBack(Position pos){
+    private void stepBack(Position pos){
         temp = pos;
         this.pos = prevpos;
         prevpos = temp;
