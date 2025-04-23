@@ -30,7 +30,7 @@ class MazeTest {
     @Test
     void isGoal() {
         LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
-        Position pos;
+        Position pos = new Position(maze.getStart().getX(), maze.getStart().getY());
         while(!maze.isGoal(pos)){
             robot.move();
             pos = robot.getPosition();
@@ -40,14 +40,19 @@ class MazeTest {
 
     @Test
     void isMovable() {
-
+        RandomRobot robot = new RandomRobot(maze);
+        Position pos = robot.getPosition();
+        assertTrue(maze.isMovable(pos), "The robot should be able to move from its position.");
     }
 
     @Test
     void getStart() {
+        char start = 'S';
+        //Hur gör man denna?
     }
 
     @Test
     void distanceToClosestGoal() {
+        //Hur?
     }
 }
