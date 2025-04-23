@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Stack;
 
 public class HomingRobot {
     private Position pos;
@@ -7,17 +8,24 @@ public class HomingRobot {
     private Maze maze;
     private Position temp;
     private ArrayList<Position> visited;
-    private Position nextpos;
+    private Stack<Position> stack = new Stack<>();
 
-    public HomingRobot(){
-        this.pos = pos;
-        this.prevpos = prevpos;
+    public HomingRobot(Maze maze){
+        this.pos = maze.getStart();
+        this.prevpos = pos;
         this.maze = maze;
+        this.visited = new ArrayList<>();
     }
 
     public void move(){
         ArrayList<Position> movable = new ArrayList<>();
         movable = getMovableNeighboursForward();
+        Position nextpos = null;
+        for(int i = 0; i < movable.size(); i++){
+            if(maze.isGoal(movable.get(i))){
+                this.pos = movable.get(i);
+            }
+        }
         if(movable.isEmpty()){
             visited.add(pos);
             stepBack(pos);
@@ -27,15 +35,24 @@ public class HomingRobot {
                 if(maze.distanceToClosestGoal(movable.get(i)) < closest){
                     if(!visited.contains(movable.get(i))){
                         closest = maze.distanceToClosestGoal(movable.get(i));
-                        visited.add(movable.get(i));
                         nextpos = movable.get(i);
                     }
                 }
             }
         }
-        if(nextpos == pos){
-            stepBack(pos);
-        }
+       if(nextpos != null){
+           stack.push(pos);
+           prevpos = pos;
+           pos = nextpos;
+           visited.add(pos);
+       } else if(!stack.empty()) {
+           Position backtrack = stack.pop();
+           prevpos = pos;
+           pos = backtrack;
+       }else{
+           System.out.println("Stack is empty");
+       }
+
     }
     private ArrayList<Position> getNeighbours() {
         ArrayList<Position> neighbours = new ArrayList<>();
@@ -62,10 +79,12 @@ public class HomingRobot {
     public Position getPosition(){
         return this.pos;
     }
+
     public void stepBack(Position pos){
         temp = pos;
         this.pos = prevpos;
         prevpos = temp;
+        stack.pop();
     }
 
 

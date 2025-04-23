@@ -9,8 +9,8 @@ public class LeftHandRuleRobot {
     private Position prevpos;
     private Direction direction;
 
-    public LeftHandRuleRobot(Maze m){
-        this.pos = pos;
+    public LeftHandRuleRobot(Maze maze){
+        this.pos = maze.getStart();
         this.maze = maze;
         this.prevpos = pos;
         this.direction = Direction.south;
