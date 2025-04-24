@@ -30,7 +30,7 @@ public class HomingRobot implements Robot {
         if(movable.isEmpty()){
             visited.add(pos);
         }else{
-            int closest = 100;
+            int closest = Integer.MAX_VALUE;
             for(int i = 0; i < movable.size(); i++){
                 if(maze.distanceToClosestGoal(movable.get(i)) < closest){
                     if(!visited.contains(movable.get(i))){
