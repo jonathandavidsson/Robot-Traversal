@@ -1,9 +1,9 @@
-import java.awt.Robot;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-public class HomingRobot {
+public class HomingRobot implements Robot {
     private Position pos;
     private Position prevpos;
     private Maze maze;
@@ -29,7 +29,6 @@ public class HomingRobot {
         }
         if(movable.isEmpty()){
             visited.add(pos);
-            stepBack(pos);
         }else{
             int closest = 100;
             for(int i = 0; i < movable.size(); i++){

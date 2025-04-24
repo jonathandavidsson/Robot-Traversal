@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.BeforeEach;
+
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -5,10 +7,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HomingRobotTest {
     Maze maze;
+    @BeforeEach
     void setup()throws IOException {
-        String mazedata = "*S**********\n* *\n* ******** *\n*    *   * *\n*** **** * *\n*      *G  *\n************";
+        String mazedata = "*S***" +
+                        "\n* ***" +
+                        "\n*   *" +
+                        "\n***G*";
         Scanner s = new Scanner(mazedata);
-        Maze maze = new Maze(s);
+        maze = new Maze(s);
     }
 
     @org.junit.jupiter.api.Test

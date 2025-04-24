@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -7,10 +8,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MazeTest {
     Maze maze;
+    @BeforeEach
     void setup()throws IOException {
-        String mazedata = "*S**********\n* *\n* ******** *\n*    *   * *\n*** **** * *\n*      *G  *\n************";
+        String mazedata = "*S***" +
+                          "\n* ***" +
+                          "\n*   *" +
+                          "\n***G*";
         Scanner s = new Scanner(mazedata);
-        Maze maze = new Maze(s);
+        maze = new Maze(s);
     }
 
     @Test
@@ -23,15 +28,15 @@ class MazeTest {
     @Test
     void getNumRows() {
         int rows = 0;
-        rows = maze.getNumRows();
+        System.out.println("Rows: " + rows);
         assertNotEquals(0, rows, "The function should return an integer.");
     }
 
     @Test
     void isGoal() {
-        LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
-        Position pos = new Position(maze.getStart().getX(), maze.getStart().getY());
-        while(!maze.isGoal(pos)){
+        RandomRobot robot = new RandomRobot(maze);
+        Position pos = robot.getPosition();
+        while(!robot.hasReachedGoal()){
             robot.move();
             pos = robot.getPosition();
         }

@@ -39,17 +39,25 @@ class PositionTest {
 
     @Test
     void getPosToWest() {
+        Position pos = new Position(2, 2);
+        Position westpos = pos.getPosToWest();
+        assertEquals(new Position(2 - 1, 2), westpos, "The function should have return the position to the west.");
     }
 
     @Test
     void getPosToEast() {
+        Position pos = new Position(2, 2);
+        Position eastpos = pos.getPosToEast();
+        assertEquals(new Position(2 + 1, 2), eastpos, "The function should have returned the position to the east.");
     }
 
     @Test
     void testHashCode() {
+        //Hur testar man detta?
     }
 
     @Test
     void testToString() {
+        //Hur testar man detta
     }
 }
