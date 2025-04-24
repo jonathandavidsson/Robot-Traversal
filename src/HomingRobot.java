@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-/*
+/**
 * Course:
 * Classname: HomingRobot
 * Description: This class is a robot which moves through a given maze and remembering every
@@ -72,10 +72,13 @@ public class HomingRobot implements Robot {
        }
 
     }
-    /*
+    /**
     * Function: getNeighbours()
-    * Description: This function
+    * Description: This function will retrieve and return all the given positions neighbours, that being the positions to
+    * the north, south, west and east.
     *
+    * @param -
+    * @return Returns an ArrayList of all the neighbours of the checked position.
     * */
     private ArrayList<Position> getNeighbours() {
         ArrayList<Position> neighbours = new ArrayList<>();
@@ -85,6 +88,14 @@ public class HomingRobot implements Robot {
         neighbours.add(pos.getPosToWest());
         return neighbours;
     }
+    /**
+    * Function: getMovableNeighbours
+    * Description: This function cooperates with the function getNeighbours, and checks teh ArrayList from the
+    * function and checks all the positions to see which of them can be moved.
+    *
+    * @param -
+    * @return This function will return an ArrayList of the movable positions.
+    * */
     private ArrayList<Position> getMovableNeighboursForward() {
         ArrayList<Position> movable = new ArrayList<>();
         List<Position> neighbours = getNeighbours();
@@ -95,10 +106,25 @@ public class HomingRobot implements Robot {
         return movable;
     }
 
-
+    /**
+    * Function: hasReachedGoal
+    * Description: This fucntion will return true if the robot has reached the maze's goal or
+    * false if it hasn't.
+    *
+    * @param -
+    * @return Returns either true or false depending on if the robot reached the goal or not.
+    * */
     public boolean hasReachedGoal(){
         return maze.isGoal(pos);
     }
+
+    /**
+     * Function: getPosition
+     * Description: This function will return the position of the robot.
+     *
+     * @param -
+     * @return This function will return the current position of the robot.
+     */
     public Position getPosition(){
         return this.pos;
     }
