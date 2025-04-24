@@ -53,11 +53,11 @@ class PositionTest {
 
     @Test
     void testHashCode() {
-        //Hur testar man detta?
+        /* Fixa senare */
     }
 
     @Test
     void testToString() {
-        //Hur testar man detta
+        /* Fixa senare */
     }
 }
