@@ -80,12 +80,4 @@ public class HomingRobot implements Robot {
         return this.pos;
     }
 
-    private void stepBack(Position pos){
-        temp = pos;
-        this.pos = prevpos;
-        prevpos = temp;
-        stack.pop();
-    }
-
-
 }
