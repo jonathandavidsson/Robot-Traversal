@@ -27,15 +27,12 @@ public class HomingRobot implements Robot {
         this.maze = maze;
         this.visited = new ArrayList<>();
     }
-    /*
-    * Function: move()
-    * Description: This function will move  the robot one space, it cooperates with getMovableNeighboursForward
-    * to know which positions it can move to, then this function form that information chooses the most optimal
-    * move for the robot.
-    *
-    * @param -
-    * @return -
-    * */
+    /**
+     * Function: move()
+     * Description: This function will move  the robot one space, it cooperates with getMovableNeighboursForward
+     * to know which positions it can move to, then this function form that information chooses the most optimal
+     * move for the robot.
+     */
     public void move(){
         ArrayList<Position> movable = new ArrayList<>();
         movable = getMovableNeighboursForward();
@@ -108,7 +105,7 @@ public class HomingRobot implements Robot {
 
     /**
     * Function: hasReachedGoal
-    * Description: This fucntion will return true if the robot has reached the maze's goal or
+    * Description: This function will return true if the robot has reached the maze's goal or
     * false if it hasn't.
     *
     * @param -

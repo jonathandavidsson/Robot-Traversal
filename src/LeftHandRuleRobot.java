@@ -37,8 +37,9 @@ public class LeftHandRuleRobot implements Robot {
 
     /**
      * Function: move
-     * Description:
-     *
+     * Description: This function moves the robot one position, it checks the direction of the robot
+     * and with that checks if the which positions is movable and by the direction and movable positions
+     * chooses the correct move by the robots rules.
      *
      */
     public void move(){
@@ -60,12 +61,24 @@ public class LeftHandRuleRobot implements Robot {
             return;
         }
     }
+
+    /**
+     * Function: goForward
+     * Description: This function will move the Robot to the given position.
+     *
+     * @param pos The position which the robot will move to.
+     */
     private void goForward(Position pos){
         prevpos = pos;
         this.pos = posForward(pos);
     }
 
-
+    /**
+     * Function rotateLeft
+     * Description: This function will rotate the robot to the left and change the
+     * robots current direction.
+     *
+     */
     private void rotateLeft(){
         switch(direction){
             case north -> direction = Direction.west;
@@ -74,6 +87,15 @@ public class LeftHandRuleRobot implements Robot {
             case west -> direction = Direction.south;
         }
     }
+
+    /**
+     * Function: posForward
+     * Description: This function will check what position is directly forward of the robots
+     * current position.
+     *
+     * @param pos The position where the robot is currently standing.
+     * @return This function will return the position currently infront of the robot.
+     */
     private Position posForward(Position pos){
         return switch(direction){
             case north -> pos.getPosToNorth();
@@ -82,6 +104,13 @@ public class LeftHandRuleRobot implements Robot {
             case east -> pos.getPosToEast();
         };
     }
+
+    /**
+     * Function: rotateRight
+     * Description: This function will rotate the robot to the right and change the
+     * robots current direction.
+     *
+     */
     private void rotateRight(){
           switch(direction){
               case north -> direction = Direction.east;
@@ -90,9 +119,23 @@ public class LeftHandRuleRobot implements Robot {
               case west -> direction = Direction.north;
           }
     }
+
+    /**
+     * Function: hasReachedGoal
+     * Description: This function will check if the robot has reached the goal.
+     *
+     * @return This function returns a boolean, either true or false depending if the robot has reached the goal or not.
+     */
     public boolean hasReachedGoal(){
         return maze.isGoal(pos);
     }
+
+    /**
+     * Function: getPosition
+     * Description: This function checks the current position of the robot.
+     *
+     * @return This function will return the position of there the robot is currently standing.
+     */
     public Position getPosition(){
         return this.pos;
     }
