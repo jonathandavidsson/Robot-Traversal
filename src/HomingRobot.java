@@ -3,6 +3,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
+/*
+* Course:
+* Classname: HomingRobot
+* Description: This class is a robot which moves through a given maze and remembering every
+* step it has taken. It won't step back on already stepped on paths unless absolutely necessary.
+* If there are two possible moves for the robot it will take the path closest to the goal.
+*
+* @author Jonathan Davidsson, dv24jdn
+* @version v 1.0 24/04/25
+* */
 public class HomingRobot implements Robot {
     private Position pos;
     private Position prevpos;
@@ -17,7 +27,15 @@ public class HomingRobot implements Robot {
         this.maze = maze;
         this.visited = new ArrayList<>();
     }
-
+    /*
+    * Function: move()
+    * Description: This function will move  the robot one space, it cooperates with getMovableNeighboursForward
+    * to know which positions it can move to, then this function form that information chooses the most optimal
+    * move for the robot.
+    *
+    * @param -
+    * @return -
+    * */
     public void move(){
         ArrayList<Position> movable = new ArrayList<>();
         movable = getMovableNeighboursForward();
@@ -54,6 +72,11 @@ public class HomingRobot implements Robot {
        }
 
     }
+    /*
+    * Function: getNeighbours()
+    * Description: This function
+    *
+    * */
     private ArrayList<Position> getNeighbours() {
         ArrayList<Position> neighbours = new ArrayList<>();
         neighbours.add(pos.getPosToNorth());
