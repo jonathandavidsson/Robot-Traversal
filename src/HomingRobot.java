@@ -4,15 +4,15 @@ import java.util.List;
 import java.util.Stack;
 
 /**
-* Course:
-* Classname: HomingRobot
-* Description: This class is a robot which moves through a given maze and remembering every
-* step it has taken. It won't step back on already stepped on paths unless absolutely necessary.
-* If there are two possible moves for the robot it will take the path closest to the goal.
-*
-* @author Jonathan Davidsson, dv24jdn
-* @version v 1.0 24/04/25
-* */
+ * Course:
+ * Classname: HomingRobot
+ * Description: This class is a robot which moves through a given maze and remembering every
+ * step it has taken. It won't step back on already stepped on paths unless absolutely necessary.
+ * If there are two possible moves for the robot it will take the path closest to the goal.
+ *
+ * @author Jonathan Davidsson, dv24jdn
+ * @version v 1.0 24/04/2025
+ */
 public class HomingRobot implements Robot {
     private Position pos;
     private Position prevpos;
