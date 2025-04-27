@@ -25,7 +25,7 @@ class HomingRobotTest {
         HomingRobot robot = new HomingRobot(maze);
         robot.move();
         pos = robot.getPosition();
-       assertNotEquals(prevpos, pos, "Robotens position borde ha ändrats.");
+       assertNotEquals(prevpos, pos, "The robots position should have been changed.");
     }
 
     @org.junit.jupiter.api.Test
@@ -34,7 +34,7 @@ class HomingRobotTest {
         while(!robot.hasReachedGoal()){
             robot.move();
         }
-        assertTrue(robot.hasReachedGoal(), "Roboten borde ha kommit i mål.");
+        assertTrue(robot.hasReachedGoal(), "This function should return true.");
     }
 
     @org.junit.jupiter.api.Test
@@ -47,6 +47,6 @@ class HomingRobotTest {
     void getPosition() {
         HomingRobot robot = new HomingRobot(maze);
         Position pos = robot.getPosition();
-        assertNotNull(pos, "Funktionen borde ha returnerat en position.");
+        assertNotNull(pos, "The function should have returned a position");
     }
 }
