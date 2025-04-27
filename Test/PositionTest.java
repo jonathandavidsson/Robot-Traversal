@@ -60,6 +60,8 @@ class PositionTest {
 
     @Test
     void testToString() {
-
+        Position pos = new Position(1, 2);
+        String expectedString = "(1, 2)";
+        assertEquals(expectedString, pos.toString(), "It should be the same string!");
     }
 }
