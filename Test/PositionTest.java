@@ -53,7 +53,9 @@ class PositionTest {
 
     @Test
     void testHashCode() {
-        /* Fixa senare */
+        Position pos = new Position(1,2;
+        int expectedHash = 1 + 2 * 1000;
+        assertEquals(expectedHash, pos.hashCode(), "The values should be equal!");
     }
 
     @Test
