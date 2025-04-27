@@ -38,6 +38,12 @@ class HomingRobotTest {
     }
 
     @org.junit.jupiter.api.Test
+    void hasReachedGoalFalse(){
+        HomingRobot robot = new HomingRobot(maze);
+        assertFalse(robot.hasReachedGoal(), "This function should return false");
+    }
+
+    @org.junit.jupiter.api.Test
     void getPosition() {
         HomingRobot robot = new HomingRobot(maze);
         Position pos = robot.getPosition();
