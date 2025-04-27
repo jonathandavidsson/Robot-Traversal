@@ -25,14 +25,14 @@ class RandomRobotTest {
         Position prevpos = pos;
         robot.move();
         pos = robot.getPosition();
-        assertNotEquals(pos, prevpos, "Roboten borde ha rört på sig.");
+        assertNotEquals(pos, prevpos, "The robot should have moved.");
     }
 
     @Test
     void getPosition() {
         RandomRobot robot = new RandomRobot(maze);
         Position pos = robot.getPosition();
-        assertNotNull(pos, "Funktionen borde returnera en position.");
+        assertNotNull(pos, "The function should have returned a position.");
     }
 
     @Test
@@ -41,6 +41,6 @@ class RandomRobotTest {
         while(!robot.hasReachedGoal()){
             robot.move();
         }
-       assertTrue(robot.hasReachedGoal(), "Roboten borde ha gått till mål.");
+       assertTrue(robot.hasReachedGoal(), "The function should have returned true.");
     }
 }
