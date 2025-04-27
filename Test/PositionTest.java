@@ -5,8 +5,16 @@ import static org.junit.jupiter.api.Assertions.*;
 class PositionTest {
 
     @Test
-    void testEquals() {
-
+    void testEqualsSameValues() {
+        Position pos1 = new Position(1,2);
+        Position pos2 = new Position(1,2);
+        assertTrue(pos1.equals(pos2));
+    }
+    @Test
+    void testEqualsDifferentX(){
+        Position pos1 = new Position(1,2);
+        Position pos2 = new Position(2,3);
+        assertFalse(pos1.equals(pos2));
     }
 
     @Test
