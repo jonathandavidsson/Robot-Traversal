@@ -29,7 +29,7 @@ class HomingRobotTest {
     }
 
     @org.junit.jupiter.api.Test
-    void hasReachedGoal() {
+    void hasReachedGoalTrue() {
         HomingRobot robot = new HomingRobot(maze);
         while(!robot.hasReachedGoal()){
             robot.move();
