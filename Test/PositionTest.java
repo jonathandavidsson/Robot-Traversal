@@ -35,14 +35,14 @@ class PositionTest {
     void getX() {
         Position pos = new Position(1, 1);
         int x = pos.getX();
-        assertEquals(1, x, "Värdet på x borde vara 1.");
+        assertEquals(1, x, "The value for x should be 1.");
     }
 
     @Test
     void getY() {
         Position pos = new Position(1, 1);
         int y = pos.getY();
-        assertEquals(1, y, "Värdet på y borde vara 1.");
+        assertEquals(1, y, "The value for y should be 1.");
     }
 
     @Test
