@@ -45,6 +45,13 @@ class MazeTest {
     }
 
     @Test
+    void isGoalFalse(){
+        RandomRobot robot = new RandomRobot(maze);
+        Position pos = robot.getPosition();
+        assertFalse(maze.isGoal(pos), "The function should return false");
+    }
+
+    @Test
     void isMovable() {
         RandomRobot robot = new RandomRobot(maze);
         Position pos = robot.getPosition();

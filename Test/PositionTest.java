@@ -5,28 +5,28 @@ import static org.junit.jupiter.api.Assertions.*;
 class PositionTest {
 
     @Test
-    void testEqualsSameValues() {
+    void EqualsSameValues() {
         Position pos1 = new Position(1,2);
         Position pos2 = new Position(1,2);
         assertTrue(pos1.equals(pos2));
     }
 
     @Test
-    void testEqualsDifferentX() {
+    void EqualsDifferentX() {
         Position pos1 = new Position(1,2);
         Position pos2 = new Position(2,2);
         assertFalse(pos1.equals(pos2));
     }
 
     @Test
-    void testEqualsDifferentY() {
+    void EqualsDifferentY() {
         Position pos1 = new Position(1, 2);
         Position pos2 = new Position(1, 3);
         assertFalse(pos1.equals(pos2));
     }
 
     @Test
-    void testEqualsNull() {
+    void EqualsNull() {
         Position pos = new Position(1,2);
         assertFalse(pos.equals(null));
     }
@@ -74,14 +74,14 @@ class PositionTest {
     }
 
     @Test
-    void testHashCode() {
+    void HashCode() {
         Position pos = new Position(1,2);
         int expectedHash = 1 + 2 * 1000;
         assertEquals(expectedHash, pos.hashCode(), "The values should be equal!");
     }
 
     @Test
-    void testToString() {
+    void ToString() {
         Position pos = new Position(1, 2);
         String expectedString = "(1,2)";
         assertEquals(expectedString, pos.toString(), "It should be the same string!");
