@@ -86,7 +86,7 @@ public class HomingRobot implements Robot {
         return neighbours;
     }
     /**
-    * Function: getMovableNeighbours
+    * Function: getMovableNeighbours()
     * Description: This function cooperates with the function getNeighbours, and checks teh ArrayList from the
     * function and checks all the positions to see which of them can be moved.
     *

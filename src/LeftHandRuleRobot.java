@@ -124,7 +124,7 @@ public class LeftHandRuleRobot implements Robot {
      * Function: hasReachedGoal
      * Description: This function will check if the robot has reached the goal.
      *
-     * @return This function returns a boolean, either true or false depending if the robot has reached the goal or not.
+     * @return This function returns a boolean, either true or false depending on if the robot has reached the goal or not.
      */
     public boolean hasReachedGoal(){
         return maze.isGoal(pos);

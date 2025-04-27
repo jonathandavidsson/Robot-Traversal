@@ -54,11 +54,11 @@ class MazeTest {
     @Test
     void getStart() {
         char start = 'S';
-        //Hur gör man denna?
+        /* Fixa senare */
     }
 
     @Test
     void distanceToClosestGoal() {
-        //Hur?
+        /* Fixa senare */
     }
 }
