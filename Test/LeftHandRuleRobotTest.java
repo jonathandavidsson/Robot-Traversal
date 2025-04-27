@@ -25,7 +25,7 @@ class LeftHandRuleRobotTest {
         Position prevpos = pos;
         robot.move();
         pos = robot.getPosition();
-       assertNotEquals(pos, prevpos, "Roboten borde ha rört på sig.");
+       assertNotEquals(pos, prevpos, "The robot should have moved.");
     }
 
     @Test
@@ -36,13 +36,13 @@ class LeftHandRuleRobotTest {
             robot.move();
             steps++;
         }
-       assertTrue(robot.hasReachedGoal(), "Funktionen borde returnera true");
+       assertTrue(robot.hasReachedGoal(), "The function should have returned true.");
     }
 
     @Test
     void hasReachedGoalFalse(){
         LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
-        assertFalse(robot.hasReachedGoal(), "The function should return false");
+        assertFalse(robot.hasReachedGoal(), "The function should have returned false");
     }
 
     @Test
@@ -50,6 +50,6 @@ class LeftHandRuleRobotTest {
         LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
         Position pos;
         pos = robot.getPosition();
-       assertNotNull(pos, "Funktionen borde ha returnerat en position.");
+       assertNotNull(pos, "The function should have returned a position.");
     }
 }
