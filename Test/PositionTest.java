@@ -10,12 +10,24 @@ class PositionTest {
         Position pos2 = new Position(1,2);
         assertTrue(pos1.equals(pos2));
     }
+
     @Test
-    void testEqualsDifferentX(){
+    void testEqualsDifferentX() {
         Position pos1 = new Position(1,2);
-        Position pos2 = new Position(2,3);
+        Position pos2 = new Position(2,2);
         assertFalse(pos1.equals(pos2));
     }
+
+    @Test
+    void testEqualsDifferentY() {
+        Position pos1 = new Position(1, 2);
+        Position pos2 = new Position(1, 3);
+        assertFalse(pos1.equals(pos2));
+    }
+
+    @Test
+
+
 
     @Test
     void getX() {
