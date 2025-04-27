@@ -26,8 +26,10 @@ class PositionTest {
     }
 
     @Test
-
-
+    void testEqualsNull() {
+        Position pos = new Position(1,2);
+        assertFalse(pos.equals(null));
+    }
 
     @Test
     void getX() {
