@@ -2,6 +2,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Random;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -36,11 +37,17 @@ class RandomRobotTest {
     }
 
     @Test
-    void hasReachedGoal() {
+    void hasReachedGoalTrue() {
         RandomRobot robot = new RandomRobot(maze);
         while(!robot.hasReachedGoal()){
             robot.move();
         }
        assertTrue(robot.hasReachedGoal(), "The function should have returned true.");
+    }
+
+    @Test
+    void hasReachedGoalFalse() {
+        RandomRobot robot = new RandomRobot(maze);
+        assertFalse(robot.hasReachedGoal(), "The function should have returned false.");
     }
 }
