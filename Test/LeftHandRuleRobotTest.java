@@ -29,7 +29,7 @@ class LeftHandRuleRobotTest {
     }
 
     @Test
-    void hasReachedGoal() {
+    void hasReachedGoalTrue() {
         LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
         int steps = 0;
         while(!robot.hasReachedGoal() && steps < 50){
@@ -37,6 +37,12 @@ class LeftHandRuleRobotTest {
             steps++;
         }
        assertTrue(robot.hasReachedGoal(), "Funktionen borde returnera true");
+    }
+
+    @Test
+    void hasReachedGoalFalse(){
+        LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
+        assertFalse(robot.hasReachedGoal(), "The function should return false");
     }
 
     @Test
