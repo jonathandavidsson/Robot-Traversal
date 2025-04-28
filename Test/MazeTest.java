@@ -60,12 +60,13 @@ class MazeTest {
 
     @Test
     void getStart() {
-        char start = 'S';
-        /* Fixa senare */
+        Position start = new Position(1, 0);
+        Position starttest = maze.getStart();
+        assertEquals(start, starttest, "The Positions should be equal!");
     }
 
     @Test
     void distanceToClosestGoal() {
-        /* Fixa senare */
+
     }
 }
