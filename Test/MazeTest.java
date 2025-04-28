@@ -67,6 +67,10 @@ class MazeTest {
 
     @Test
     void distanceToClosestGoal() {
-
+        Position pos1 = new Position(1, 0);
+        Position pos2 = new Position(2, 2);
+        int distance1 = maze.distanceToClosestGoal(pos1);
+        int distance2 = maze.distanceToClosestGoal(pos2);
+        assertTrue(distance2 < distance1, "Distance 2 should be shorter!");
     }
 }
