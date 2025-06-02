@@ -11,7 +11,7 @@ class LeftHandRuleRobotTest {
     @BeforeEach
     void setup()throws IOException {
         String mazedata =   "*S***" +
-                          "\n* ***" +
+                          "\n*  **" +
                           "\n*   *" +
                           "\n***G*";
         Scanner s = new Scanner(mazedata);
@@ -20,12 +20,12 @@ class LeftHandRuleRobotTest {
     @Test
     void move() {
         LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
-        Position pos;
-        pos = robot.getPosition();
-        Position prevpos = pos;
+        robot.move(); //Går ifrån start positionen.
+        Position pos = robot.getPosition();
+        Position expectedPos = pos.getPosToEast();
         robot.move();
         pos = robot.getPosition();
-       assertNotEquals(pos, prevpos, "The robot should have moved.");
+       assertEquals(pos, expectedPos, "The robot should have moved to the left.");
     }
 
     @Test
