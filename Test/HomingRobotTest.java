@@ -1,6 +1,8 @@
 import org.junit.jupiter.api.BeforeEach;
 
 import java.io.IOException;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,13 +21,20 @@ class HomingRobotTest {
 
     @org.junit.jupiter.api.Test
     void move() {
-        Position pos = new Position(maze.getStart().getX(), maze.getStart().getY());
-        Position prevpos;
-        prevpos = pos;
+        Position nextPos = null;
         HomingRobot robot = new HomingRobot(maze);
+        Position pos = robot.getPosition();
+        int closest = Integer.MAX_VALUE;
+        ArrayList<Position> movable = robot.getMovableNeighboursForward();
+        for(int i = 0; i < movable.size(); i++){
+                if(maze.distanceToClosestGoal(movable.get(i)) < closest){
+                    closest = maze.distanceToClosestGoal(movable.get(i));
+                    nextPos = movable.get(i);
+                }
+        }
         robot.move();
         pos = robot.getPosition();
-       assertNotEquals(prevpos, pos, "The robots position should have been changed.");
+        assertEquals(pos, nextPos, "FLYYY");
     }
 
     @org.junit.jupiter.api.Test
