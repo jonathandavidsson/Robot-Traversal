@@ -36,38 +36,49 @@ public class HomingRobot implements Robot {
     public void move(){
         ArrayList<Position> movable = new ArrayList<>();
         movable = getMovableNeighboursForward();
-        Position nextpos = null;
         for(int i = 0; i < movable.size(); i++){
             if(maze.isGoal(movable.get(i))){
                 this.pos = movable.get(i);
             }
         }
-        if(movable.isEmpty()){
-            visited.add(pos);
-        }else{
-            int closest = Integer.MAX_VALUE;
-            for(int i = 0; i < movable.size(); i++){
+
+       Position nextMove = moveToBestPosition(movable);
+        if(nextMove != null){
+           moveTo(nextMove);
+       } else{
+            backtrack();
+        }
+
+    }
+    private Position moveToBestPosition(ArrayList<Position> movable){
+        Position nextpos = null;
+        int closest = Integer.MAX_VALUE;
+        for(int i = 0; i < movable.size(); i++){
+            if(!visited.contains(movable.get(i))){
                 if(maze.distanceToClosestGoal(movable.get(i)) < closest){
-                    if(!visited.contains(movable.get(i))){
-                        closest = maze.distanceToClosestGoal(movable.get(i));
-                        nextpos = movable.get(i);
-                    }
+                    closest = maze.distanceToClosestGoal(movable.get(i));
+                    nextpos = movable.get(i);
                 }
             }
         }
-       if(nextpos != null){
-           stack.push(pos);
-           prevpos = pos;
-           pos = nextpos;
-           visited.add(pos);
-       } else if(!stack.empty()) {
-           Position backtrack = stack.pop();
-           prevpos = pos;
-           pos = backtrack;
-       }else{
-           System.out.println("Error: Stack is empty");
-       }
+        return nextpos;
+    }
 
+    private void moveTo(Position nextpos){
+        stack.push(pos);
+        prevpos = pos;
+        pos = nextpos;
+        visited.add(pos);
+    }
+
+    private void backtrack(){
+        if(!stack.empty()) {
+            Position backtrack = stack.pop();
+            prevpos = pos;
+            pos = backtrack;
+        }else{
+            System.out.println("Error: Stack is empty");
+        }
     }
     /**
     * Function: getNeighbours()
