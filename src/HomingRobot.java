@@ -50,6 +50,16 @@ public class HomingRobot implements Robot {
         }
 
     }
+
+    /**
+     * Function: moveToBestPosition
+     * Description: This function selects the best possible position to move to
+     * from a list of movable positions. It chooses the unvisited position that is
+     * closest to the goal.
+     * @param movable A list of all positions that the robot can currently move to.
+     * @return Returns the most optimal position for the robot to move to, or null if
+     * no suitable position is found.
+     */
     private Position moveToBestPosition(ArrayList<Position> movable){
         Position nextpos = null;
         int closest = Integer.MAX_VALUE;
@@ -64,6 +74,12 @@ public class HomingRobot implements Robot {
         return nextpos;
     }
 
+    /**
+     * Function: moveTo
+     * Description: Updates the robot's position ro a given new position. It pushes
+     * the current position onto a stack to allow for backtracking later if needed.
+     * @param nextpos The position the robot will move to.
+     */
     private void moveTo(Position nextpos){
         stack.push(pos);
         prevpos = pos;
@@ -71,6 +87,12 @@ public class HomingRobot implements Robot {
         visited.add(pos);
     }
 
+    /**
+     * Function: backtrack
+     * Description: Moves the robot one step backward by popping the last position
+     * from the stack. Used when no forward movement is possible. If the stack is empty
+     * an error message is printed.
+     */
     private void backtrack(){
         if(!stack.empty()) {
             Position backtrack = stack.pop();
@@ -104,7 +126,7 @@ public class HomingRobot implements Robot {
     * @param -
     * @return This function will return an ArrayList of the movable positions.
     * */
-    private ArrayList<Position> getMovableNeighboursForward() {
+    public ArrayList<Position> getMovableNeighboursForward() {
         ArrayList<Position> movable = new ArrayList<>();
         List<Position> neighbours = getNeighbours();
         for(Position p:neighbours) {
