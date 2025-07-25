@@ -56,6 +56,12 @@ public class LeftHandRuleRobot implements Robot {
             goForward(pos);
             return;
         }
+
+        //If the robot hits a dead end
+        rotateRight();
+        if(maze.isMovable(posForward(pos))){
+            goForward(pos);
+        }
     }
 
     /**
