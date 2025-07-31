@@ -58,4 +58,25 @@ class HomingRobotTest {
         Position pos = robot.getPosition();
         assertNotNull(pos, "The function should have returned a position");
     }
+    @org.junit.jupiter.api.Test
+    void testIfRobotFollowsExpectedPath(){
+        HomingRobot robot = new HomingRobot(maze);
+        assertEquals(new Position(1,0), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(1,1), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(1,2), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(2,2), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(3, 2), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(3,3), robot.getPosition(), "The positions should be equal!");
+        assertTrue(robot.hasReachedGoal(), "The robot should have reached the goal!");
+    }
 }
