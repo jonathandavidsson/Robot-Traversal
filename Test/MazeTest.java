@@ -29,7 +29,6 @@ class MazeTest {
     void getNumRows() {
         int rows = 0;
         rows = maze.getNumRows();
-        System.out.println("Rows: " + rows);
         assertNotEquals(0, rows, "The function should return an integer.");
     }
 

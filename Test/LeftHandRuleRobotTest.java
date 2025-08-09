@@ -52,4 +52,27 @@ class LeftHandRuleRobotTest {
         pos = robot.getPosition();
        assertNotNull(pos, "The function should have returned a position.");
     }
+
+    @Test
+    void testIfRobotFollowsExpectedPath(){
+        LeftHandRuleRobot robot = new LeftHandRuleRobot(maze);
+
+        assertEquals(new Position(1, 0), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(1,1), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(2, 1), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(2,2), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(3,2), robot.getPosition(), "The positions should be equal!");
+
+        robot.move();
+        assertEquals(new Position(3,3), robot.getPosition(), "The positions should be equal!");
+        assertTrue(robot.hasReachedGoal(), "The robot should have reached the goal!");
+    }
 }
