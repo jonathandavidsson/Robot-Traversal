@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
@@ -8,7 +7,8 @@ import java.util.Stack;
  * Classname: HomingRobot
  * Description: This class is a robot which moves through a given maze and remembering every
  * step it has taken. It won't step back on already stepped on paths unless absolutely necessary.
- * If there are two possible moves for the robot it will take the path closest to the goal.
+ * If there are two possible moves for the robot it will take the path closest to the goal, this
+ * is calculated with manhattan distance which is gathered in help of the "Maze" class in the program.
  *
  * @author Jonathan Davidsson, dv24jdn
  * @version v 1.0 24/04/2025
@@ -36,16 +36,11 @@ public class HomingRobot implements Robot {
     public void move(){
         ArrayList<Position> movable = new ArrayList<>();
         movable = getMovableNeighboursForward();
-        for(int i = 0; i < movable.size(); i++){
-            if(maze.isGoal(movable.get(i))){
-                this.pos = movable.get(i);
-            }
-        }
 
-       Position nextMove = moveToBestPosition(movable);
+        Position nextMove = moveToBestPosition(movable);
         if(nextMove != null){
-           moveTo(nextMove);
-       } else{
+            moveTo(nextMove);
+        } else{
             backtrack();
         }
 
@@ -103,13 +98,13 @@ public class HomingRobot implements Robot {
         }
     }
     /**
-    * Function: getNeighbours()
-    * Description: This function will retrieve and return all the given positions neighbours, that being the positions to
-    * the north, south, west and east.
-    *
-    * @param -
-    * @return Returns an ArrayList of all the neighbours of the checked position.
-    * */
+     * Function: getNeighbours()
+     * Description: This function will retrieve and return all the given positions neighbours, that being the positions to
+     * the north, south, west and east.
+     *
+     * @param -
+     * @return Returns an ArrayList of all the neighbours of the checked position.
+     * */
     private ArrayList<Position> getNeighbours() {
         ArrayList<Position> neighbours = new ArrayList<>();
         neighbours.add(pos.getPosToNorth());
@@ -119,13 +114,13 @@ public class HomingRobot implements Robot {
         return neighbours;
     }
     /**
-    * Function: getMovableNeighbours()
-    * Description: This function cooperates with the function getNeighbours, and checks teh ArrayList from the
-    * function and checks all the positions to see which of them can be moved.
-    *
-    * @param -
-    * @return This function will return an ArrayList of the movable positions.
-    * */
+     * Function: getMovableNeighbours()
+     * Description: This function cooperates with the function getNeighbours, and checks teh ArrayList from the
+     * function and checks all the positions to see which of them can be moved.
+     *
+     * @param -
+     * @return This function will return an ArrayList of the movable positions.
+     * */
     public ArrayList<Position> getMovableNeighboursForward() {
         ArrayList<Position> movable = new ArrayList<>();
         List<Position> neighbours = getNeighbours();
@@ -137,13 +132,13 @@ public class HomingRobot implements Robot {
     }
 
     /**
-    * Function: hasReachedGoal
-    * Description: This function will return true if the robot has reached the maze's goal or
-    * false if it hasn't.
-    *
-    * @param -
-    * @return Returns either true or false depending on if the robot reached the goal or not.
-    * */
+     * Function: hasReachedGoal
+     * Description: This function will return true if the robot has reached the maze's goal or
+     * false if it hasn't.
+     *
+     * @param -
+     * @return Returns either true or false depending on if the robot reached the goal or not.
+     * */
     public boolean hasReachedGoal(){
         return maze.isGoal(pos);
     }
