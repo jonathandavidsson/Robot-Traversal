@@ -8,10 +8,11 @@ import java.util.Stack;
  * Description: This class is a robot which moves through a given maze and remembering every
  * step it has taken. It won't step back on already stepped on paths unless absolutely necessary.
  * If there are two possible moves for the robot it will take the path closest to the goal, this
- * is calculated with manhattan distance which is gathered in help of the "Maze" class in the program.
+ * is calculated with manhattan distance which is gathered in help of the "Maze" class in the program,
+ * specifically from the distanceToClosestGoal(Position pos) method.
  *
  * @author Jonathan Davidsson, dv24jdn
- * @version v 1.0 24/04/2025
+ * @version v 1.1 14/08/2025
  */
 public class HomingRobot implements Robot {
     private Position pos;

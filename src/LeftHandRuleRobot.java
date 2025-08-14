@@ -7,7 +7,7 @@
  * left while it can, then forward, then lastly to the right.
  *
  * @author Jonathan Davidsson, dv24jdn
- * @version v 1.0, 24/04/2025
+ * @version v 1.1, 14/08/2025
  */
 public class LeftHandRuleRobot implements Robot {
     private Position pos;
